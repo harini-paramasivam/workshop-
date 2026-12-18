@@ -1,6 +1,5 @@
 {
   "version": 2,
-  "outputDirectory": "public",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/confirmed", "destination": "/api/index.js" },
