@@ -2,7 +2,6 @@
   const modal = document.getElementById('regModal');
   const regForm = document.getElementById('regForm');
   const statusForm = document.getElementById('statusForm');
-  const otpField = document.getElementById('otpField');
   const statusSubmitBtn = document.getElementById('statusSubmitBtn');
   const regResult = document.getElementById('regResult');
   const statusResult = document.getElementById('statusResult');
@@ -17,7 +16,8 @@
   const tabs = modal ? Array.from(modal.querySelectorAll('.modal-tab')) : [];
   if (!modal || !regForm || !statusForm) return;
 
-  let otpPendingEmail = '';
+  const GENERIC_INVALID_MSG =
+    'This Payment ID is invalid or no successful payment was found. Please check your Payment ID and try again.';
 
   const WA_SVG =
     '<svg width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
@@ -33,19 +33,6 @@
     });
   };
 
-  const resetOtpStep = () => {
-    otpPendingEmail = '';
-    if (otpField) {
-      otpField.hidden = true;
-      const inp = otpField.querySelector('input');
-      if (inp) {
-        inp.required = false;
-        inp.value = '';
-      }
-    }
-    if (statusSubmitBtn) statusSubmitBtn.textContent = 'Send Verification OTP';
-  };
-
   const resetTemporaryUi = () => {
     if (tempBanner) tempBanner.hidden = true;
     if (heroPaymentId) heroPaymentId.textContent = '';
@@ -56,7 +43,6 @@
       waFloat.hidden = true;
       waFloat.href = '#';
     }
-    resetOtpStep();
     regResult.hidden = true;
     regResult.innerHTML = '';
     statusResult.hidden = true;
@@ -97,7 +83,7 @@
 
   const renderResultCard = (
     container,
-    { tone, badge, title, detail, username, email, paymentId, amountPaid, whatsappUrl, actionBtn }
+    { tone, badge, title, detail, username, email, paymentId, amountPaid, paymentStatus, whatsappUrl, actionBtn }
   ) => {
     container.innerHTML = '';
     container.hidden = false;
@@ -124,14 +110,15 @@
       container.appendChild(p);
     }
 
-    if (paymentId || username || email || amountPaid) {
+    if (paymentId || username || email || amountPaid || paymentStatus) {
       const grid = document.createElement('div');
       grid.className = 'result-details-grid';
       const rows = [
         username ? ['Student Name', username] : null,
         email ? ['Registered Email', email] : null,
         paymentId ? ['Payment ID', paymentId] : null,
-        amountPaid ? ['Amount Paid', `₹${amountPaid}`] : null,
+        amountPaid ? ['Amount', `₹${amountPaid}`] : null,
+        paymentStatus ? ['Payment Status', paymentStatus] : null,
       ].filter(Boolean);
 
       rows.forEach(([label, value]) => {
@@ -179,14 +166,6 @@
   });
   tabs.forEach((t) => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-  if (statusForm.elements.email) {
-    statusForm.elements.email.addEventListener('input', () => {
-      if (otpPendingEmail && statusForm.elements.email.value.trim().toLowerCase() !== otpPendingEmail) {
-        resetOtpStep();
-      }
-    });
-  }
-
   document.addEventListener('click', (e) => {
     const regLink = e.target.closest('a[href="https://rzp.io/rzp/8pKfC5IY"]');
     if (regLink && !regLink.closest('.modal-alt-link')) {
@@ -228,6 +207,7 @@
             email: d.email,
             paymentId: d.paymentId,
             amountPaid: d.amountPaid || 199,
+            paymentStatus: 'PAID',
             whatsappUrl: d.whatsappUrl,
           });
           showTempHeroSuccess(d);
@@ -236,14 +216,10 @@
             tone: 'pending',
             badge: 'Already Registered',
             title: 'Duplicate payment prevented',
-            detail: d.message || 'A verified payment already exists for this email.',
+            detail: 'A verified payment already exists for this email. Enter your Razorpay Payment ID in Check Payment Status to verify and access the WhatsApp link.',
             actionBtn: {
-              label: 'Check Payment Status via Email OTP',
-              onClick: () => {
-                if (statusForm.elements.email) statusForm.elements.email.value = formData.email || '';
-                resetOtpStep();
-                switchTab('status');
-              },
+              label: 'Verify Using Payment ID',
+              onClick: () => switchTab('status'),
             },
           });
         }
@@ -309,6 +285,7 @@
               email: vd.email || d.email,
               paymentId: vd.paymentId,
               amountPaid: vd.amountPaid || 199,
+              paymentStatus: 'PAID',
               whatsappUrl: vd.whatsappUrl,
             });
             showTempHeroSuccess(vd);
@@ -367,147 +344,66 @@
     }
   });
 
-  // Already Registered? Check Payment Status (2-Step Email OTP Verification)
+  // Check Payment Status using Razorpay Payment ID
   statusForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = String(statusForm.elements.email.value || '').trim().toLowerCase();
-    const otpInput = otpField?.querySelector('input');
-    const otp = String(otpInput?.value || '').trim();
-    if (!email) return;
-
-    statusSubmitBtn.disabled = true;
+    const paymentId = String(statusForm.elements.paymentId.value || '').trim();
     statusResult.hidden = true;
 
+    if (!/^pay_[A-Za-z0-9]{10,30}$/.test(paymentId)) {
+      renderResultCard(statusResult, {
+        tone: 'failed',
+        badge: 'Payment Not Verified',
+        title: 'Payment Not Verified',
+        detail: GENERIC_INVALID_MSG,
+      });
+      return;
+    }
+
+    statusSubmitBtn.disabled = true;
+    statusSubmitBtn.textContent = 'Verifying…';
+
     try {
-      if (!otpPendingEmail || otpPendingEmail !== email) {
-        const r = await fetch('/api/status/request-otp', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email }),
-        });
-        const d = await r.json();
-        if (!r.ok) throw Error(d.error || 'Could not request OTP.');
+      const r = await fetch('/api/verify-payment-id', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ paymentId }),
+      });
+      const d = await r.json();
 
-        if (!d.found || d.status === 'not_found') {
-          renderResultCard(statusResult, {
-            tone: 'pending',
-            badge: 'Not Found',
-            title: 'No registration found',
-            detail: 'We could not find a registration for that email address.',
-            actionBtn: { label: 'Register Now', onClick: () => switchTab('register') },
-          });
-          return;
-        }
-
-        if (d.verified && d.status === 'paid' && d.whatsappUrl) {
-          renderResultCard(statusResult, {
-            tone: 'paid',
-            badge: 'Payment Successful',
-            title: 'Registration Confirmed',
-            detail: 'Your ₹199 workshop payment is verified. Join the WhatsApp group below.',
-            username: d.username,
-            email: d.email,
-            paymentId: d.paymentId,
-            amountPaid: d.amountPaid || 199,
-            whatsappUrl: d.whatsappUrl,
-          });
-          showTempHeroSuccess(d);
-          return;
-        }
-
-        if (d.otpRequired) {
-          otpPendingEmail = email;
-          if (otpField && otpInput) {
-            otpField.hidden = false;
-            otpInput.required = true;
-            otpInput.value = '';
-            otpInput.focus();
-          }
-          statusSubmitBtn.textContent = 'Verify OTP & Check Status';
-          renderResultCard(statusResult, {
-            tone: 'pending',
-            badge: 'OTP Sent',
-            title: 'Check your email inbox',
-            detail: d.message || 'Enter the 6-digit verification code sent to your email.',
-          });
-          return;
-        }
-      } else {
-        const r = await fetch('/api/status/verify-otp', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, otp }),
-        });
-        const d = await r.json();
-        if (!r.ok) throw Error(d.error || 'Invalid OTP code.');
-
-        resetOtpStep();
-
-        if (!d.found || d.status === 'not_found') {
-          renderResultCard(statusResult, {
-            tone: 'pending',
-            badge: 'Not Found',
-            title: 'No registration found',
-            detail: 'We could not find a registration for that email address.',
-          });
-          return;
-        }
-
-        if (d.verified && d.status === 'paid' && d.whatsappUrl) {
-          renderResultCard(statusResult, {
-            tone: 'paid',
-            badge: 'Payment Successful',
-            title: 'Registration Confirmed',
-            detail: 'Your ₹199 workshop payment is verified. Join the WhatsApp group below.',
-            username: d.username,
-            email: d.email,
-            paymentId: d.paymentId,
-            amountPaid: d.amountPaid || 199,
-            whatsappUrl: d.whatsappUrl,
-          });
-          showTempHeroSuccess(d);
-          return;
-        }
-
-        if (d.status === 'pending') {
-          renderResultCard(statusResult, {
-            tone: 'pending',
-            badge: 'Payment Not Verified',
-            title: 'Payment Pending',
-            detail: 'Your registration exists, but payment has not been completed yet. No WhatsApp access has been granted.',
-            username: d.username,
-            email: d.email,
-            actionBtn: {
-              label: 'Complete Payment (₹199)',
-              onClick: () => {
-                if (regForm.elements.email) regForm.elements.email.value = email;
-                if (d.username && regForm.elements.username) regForm.elements.username.value = d.username;
-                switchTab('register');
-              },
-            },
-          });
-          return;
-        }
-
+      if (!r.ok || !d.verified || d.status !== 'paid' || !d.whatsappUrl) {
         renderResultCard(statusResult, {
           tone: 'failed',
           badge: 'Payment Not Verified',
-          title: d.status === 'refunded' ? 'Payment Refunded' : 'Payment Failed',
-          detail: 'Payment was unsuccessful or refunded. Please complete a valid ₹199 registration to access the WhatsApp group.',
-          username: d.username,
-          email: d.email,
-          actionBtn: { label: 'Retry Payment', onClick: () => switchTab('register') },
+          title: 'Payment Not Verified',
+          detail: d.error || GENERIC_INVALID_MSG,
         });
+        return;
       }
-    } catch (err) {
+
+      renderResultCard(statusResult, {
+        tone: 'paid',
+        badge: 'PAID',
+        title: 'Payment Successfully Verified!',
+        detail: 'Your workshop payment is confirmed. Join the WhatsApp group below.',
+        username: d.username,
+        email: d.email,
+        paymentId: d.paymentId,
+        amountPaid: d.amountPaid || 199,
+        paymentStatus: 'PAID',
+        whatsappUrl: d.whatsappUrl,
+      });
+      showTempHeroSuccess(d);
+    } catch {
       renderResultCard(statusResult, {
         tone: 'failed',
-        badge: 'Verification Failed',
-        title: 'Could not verify',
-        detail: err.message || 'Please try again.',
+        badge: 'Payment Not Verified',
+        title: 'Payment Not Verified',
+        detail: GENERIC_INVALID_MSG,
       });
     } finally {
       statusSubmitBtn.disabled = false;
+      statusSubmitBtn.textContent = 'Verify Payment';
     }
   });
 
@@ -546,6 +442,7 @@
             email: d.email,
             paymentId: d.paymentId,
             amountPaid: d.amountPaid || 199,
+            paymentStatus: 'PAID',
             whatsappUrl: d.whatsappUrl,
           });
         }
