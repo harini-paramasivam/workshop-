@@ -2204,6 +2204,23 @@ body.modal-open {
   margin-bottom: 12px;
 }
 
+.result-details-grid {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.result-details-grid .result-pid,
+.result-details-grid .confirmed-meta {
+  margin: 0;
+}
+
+.temp-student-meta {
+  font-size: 0.88rem;
+  color: #bbf7d0;
+  margin-bottom: 6px;
+}
+
 .result-pid {
   display: flex;
   align-items: center;
