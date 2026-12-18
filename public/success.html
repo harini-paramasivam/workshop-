@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify payment | Velvora Solutions</title>
+  <meta name="description" content="AI Power UP 2027: a 3-day online live AI workshop in Tamil by Velvora Solutions, 25–27 December 2027. ₹199.">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="dark final verify">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="section-ornament ornament-right verify-ornament" aria-hidden="true">
+      <svg viewBox="0 0 280 280" fill="none">
+        <circle cx="140" cy="140" r="118" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 8"/>
+        <circle cx="140" cy="140" r="78" stroke="currentColor" stroke-width="1"/>
+        <circle cx="258" cy="140" r="5" fill="currentColor"/>
+      </svg>
+    </div>
+    <a href="/"><img src="/logo.webp" alt="Velvora Solutions" width="800" height="348"></a>
+    <h1>Verify your payment</h1>
+    <p>Enter the details from your Razorpay receipt.</p>
+    <form id="f">
+      <label>
+        Payment ID (e.g. pay_... or UDPTO...)
+        <input name="id" required pattern="(pay_)?[A-Za-z0-9]+" placeholder="pay_... or UDPTO...">
+      </label>
+      <label>
+        Email used to pay
+        <input name="email" type="email" required placeholder="you@example.com">
+      </label>
+      <button class="btn btn-primary">Verify payment</button>
+    </form>
+    <p id="msg" role="status"></p>
+    <p class="verify-link-wrap"><a href="/">&larr; Back to workshop details</a></p>
+  </main>
+  <script src="/verify.js"></script>
+</body>
+</html>

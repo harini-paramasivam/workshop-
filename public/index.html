@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Power UP 2027 | Velvora Solutions</title>
+  <meta name="description" content="AI Power UP 2027: a 3-day online live AI workshop in Tamil by Velvora Solutions, 25–27 December 2027. ₹199.">
+  <meta name="theme-color" content="#0b0e14">
+  <link rel="icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Velvora Solutions Home">
+        <img src="/logo.webp" alt="Velvora Solutions" width="800" height="348">
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <nav id="nav" class="site-nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About Workshop</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faqs">FAQs</a>
+        <a class="btn btn-primary btn-sm" href="https://rzp.io/rzp/8pKfC5IY">Register Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="home" class="hero dark-surface">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>3-Day Live Online Workshop &bull; Tamil</span>
+          </div>
+
+          <h1>AI POWER UP <span class="text-gradient">2027</span></h1>
+          <p class="hero-subtitle">3-Day Practical AI &amp; Future Skills Workshop</p>
+
+          <blockquote class="hero-quote">
+            “Don't Just Learn About AI. Learn to Use It.”
+          </blockquote>
+
+          <p class="hero-desc">
+            A 3-day interactive workshop designed to introduce you to Artificial Intelligence, explore powerful AI tools, and understand how to apply them in real-world scenarios.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://rzp.io/rzp/8pKfC5IY">
+              <span>Register Now – ₹199</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#about">Explore Workshop</a>
+            <button type="button" class="btn btn-ghost btn-lg btn-check-status" data-open-modal="status">
+              Already Registered? Check Payment Status
+            </button>
+          </div>
+
+          <div id="tempSuccessBanner" class="temp-success-banner" hidden>
+            <div class="temp-success-head">
+              <span class="status-badge status-paid">Payment Verified</span>
+              <span class="temp-payment-id">Payment ID: <strong id="heroPaymentId"></strong></span>
+            </div>
+            <p>Your registration for AI POWER UP 2027 is confirmed. Join the workshop WhatsApp group below:</p>
+            <a id="heroWaBtn" class="btn wa wa-inline" href="#" target="_blank" rel="noopener">
+              <svg width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              <span>Join WhatsApp Workshop Group</span>
+            </a>
+          </div>
+
+          <div class="hero-meta-row">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              7:00 PM – 9:00 PM
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21 8 13.8 2 9.4h7.6z"/></svg>
+              Beginner Friendly
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+              Certificate Included
+            </span>
+          </div>
+        </div>
+
+        <aside class="pass-card" aria-label="Workshop Event Pass">
+          <div class="pass-top">
+            <div class="pass-label-row">
+              <span class="pass-tag">WORKSHOP PASS</span>
+              <span class="pass-year">DEC 2027</span>
+            </div>
+            <div class="pass-dates" aria-label="December 25, 26, and 27, 2027">
+              <div class="date-cell"><span>FRI</span><b>25</b></div>
+              <div class="date-cell"><span>SAT</span><b>26</b></div>
+              <div class="date-cell"><span>SUN</span><b>27</b></div>
+            </div>
+          </div>
+
+          <div class="pass-body">
+            <div class="pass-schedule">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              <div>
+                <strong>25th, 26th &amp; 27th December 2027</strong>
+                <span>7:00 PM – 9:00 PM</span>
+              </div>
+            </div>
+
+            <ul class="pass-features">
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+                <span>Online Live Workshop</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Language: Tamil</span>
+              </li>
+              <li>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg>
+                <span>Participation Certificate</span>
+              </li>
+            </ul>
+
+            <div class="pass-divider" aria-hidden="true">
+              <span class="notch left"></span>
+              <span class="dashed-line"></span>
+              <span class="notch right"></span>
+            </div>
+
+            <div class="pass-footer">
+              <div>
+                <span class="fee-label">Registration Fee</span>
+                <strong class="fee-amount">₹199</strong>
+              </div>
+              <a class="btn btn-primary btn-sm" href="https://rzp.io/rzp/8pKfC5IY">Book Seat</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HIGHLIGHTS STRIP -->
+    <section class="highlights-strip" aria-label="Workshop highlights">
+      <div class="container">
+        <ul class="highlights-grid">
+          <li>
+            <span class="hl-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </span>
+            <span>3 Days of Learning</span>
+          </li>
+          <li>
+            <span class="hl-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21 8 13.8 2 9.4h7.6z"/></svg>
+            </span>
+            <span>Practical AI Demonstrations</span>
+          </li>
+          <li>
+            <span class="hl-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </span>
+            <span>Online Live Workshop</span>
+          </li>
+          <li>
+            <span class="hl-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+            </span>
+            <span>Tamil Language</span>
+          </li>
+          <li>
+            <span class="hl-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg>
+            </span>
+            <span>Participation Certificate</span>
+          </li>
+          <li>
+            <span class="hl-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+            </span>
+            <span>₹199 One-Time Registration</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT WORKSHOP -->
+    <section id="about" class="section light-ambient">
+      <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+      <div class="section-ornament ornament-right" aria-hidden="true">
+        <svg viewBox="0 0 280 280" fill="none">
+          <circle cx="140" cy="140" r="118" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+          <circle cx="140" cy="140" r="78" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="258" cy="140" r="6" fill="currentColor"/>
+          <circle cx="62" cy="140" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="section-bg-circuit ornament-bottom-left" aria-hidden="true">
+        <svg viewBox="0 0 380 180" fill="none">
+          <path d="M0 140 H100 L140 100 H255" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="100" cy="140" r="5.5" fill="currentColor"/>
+          <circle cx="255" cy="100" r="6" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="container split-layout">
+        <div class="split-intro reveal">
+          <span class="section-eyebrow">About Workshop</span>
+          <h2>AI is changing the way we learn, work, and create. Are you ready?</h2>
+          <p class="section-lead">In this workshop, you'll discover how to move from curiosity to confident, everyday execution with practical AI tools.</p>
+
+          <div class="workflow-graphic" aria-hidden="true">
+            <div class="wf-header">
+              <span class="wf-dots"><i></i><i></i><i></i></span>
+              <span>AI Practical Workflow</span>
+            </div>
+            <div class="wf-steps">
+              <div class="wf-node">
+                <span class="wf-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+                <div class="wf-copy">
+                  <strong>Effective Prompt</strong>
+                  <span class="wf-sub">Clear context &amp; goal</span>
+                </div>
+              </div>
+              <span class="wf-arrow">&rarr;</span>
+              <div class="wf-node wf-node-active">
+                <span class="wf-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21 8 13.8 2 9.4h7.6z"/></svg>
+                </span>
+                <div class="wf-copy">
+                  <strong>AI Tools</strong>
+                  <span class="wf-sub">ChatGPT, Gemini &amp; Excel</span>
+                </div>
+              </div>
+              <span class="wf-arrow">&rarr;</span>
+              <div class="wf-node">
+                <span class="wf-icon">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+                </span>
+                <div class="wf-copy">
+                  <strong>Real Output</strong>
+                  <span class="wf-sub">Docs, decks &amp; insights</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="discover-grid">
+          <li class="discover-card">
+            <span class="check-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>How AI and Generative AI work.</span>
+          </li>
+          <li class="discover-card">
+            <span class="check-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>How to write effective prompts.</span>
+          </li>
+          <li class="discover-card">
+            <span class="check-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>How to use AI tools for everyday tasks.</span>
+          </li>
+          <li class="discover-card">
+            <span class="check-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>How AI can support research, presentations, and data analysis.</span>
+          </li>
+          <li class="discover-card">
+            <span class="check-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>How different industries are adopting AI.</span>
+          </li>
+          <li class="discover-card">
+            <span class="check-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <span>How to use AI responsibly and effectively.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AGENDA -->
+    <section id="agenda" class="section paper-surface">
+      <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+      <div class="section-ornament ornament-left" aria-hidden="true">
+        <svg viewBox="0 0 280 280" fill="none">
+          <rect x="42" y="42" width="196" height="196" rx="34" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+          <circle cx="140" cy="140" r="70" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="140" cy="70" r="6" fill="currentColor"/>
+          <circle cx="210" cy="140" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="section-bg-wave" aria-hidden="true">
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none" fill="none">
+          <path d="M0 150 C 260 50, 540 220, 860 110 C 1020 55, 1120 90, 1200 60" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M0 185 C 320 95, 620 230, 940 135 C 1070 95, 1145 120, 1200 95" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header-center">
+          <span class="section-eyebrow">Curriculum</span>
+          <h2>Three-Day Workshop Agenda</h2>
+          <p class="section-lead">Structured evening sessions from 7:00 PM – 9:00 PM designed for hands-on clarity.</p>
+        </div>
+
+        <div class="agenda-grid">
+          <article class="agenda-card day-1">
+            <div class="agenda-head">
+              <div class="agenda-day-wrap">
+                <span class="agenda-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6M10 17v4M14 17v4"/></svg>
+                </span>
+                <span class="day-pill">DAY 01</span>
+              </div>
+              <span class="day-date">25 Dec 2027</span>
+            </div>
+            <h3>Understanding Artificial Intelligence</h3>
+            <ul class="agenda-list">
+              <li>Introduction to AI and Generative AI</li>
+              <li>ChatGPT vs Gemini</li>
+              <li>Understanding prompt engineering</li>
+              <li>AI applications across industries</li>
+              <li>Interactive demonstrations</li>
+            </ul>
+          </article>
+
+          <article class="agenda-card day-2">
+            <div class="agenda-head">
+              <div class="agenda-day-wrap">
+                <span class="agenda-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+                </span>
+                <span class="day-pill">DAY 02</span>
+              </div>
+              <span class="day-date">26 Dec 2027</span>
+            </div>
+            <h3>Exploring AI Tools &amp; Applications</h3>
+            <ul class="agenda-list">
+              <li>AI for presentations and documents</li>
+              <li>AI-powered research and learning</li>
+              <li>AI for Excel and data analysis</li>
+              <li>Productivity and workflow applications</li>
+              <li>Live tool demonstrations</li>
+            </ul>
+          </article>
+
+          <article class="agenda-card day-3">
+            <div class="agenda-head">
+              <div class="agenda-day-wrap">
+                <span class="agenda-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+                </span>
+                <span class="day-pill">DAY 03</span>
+              </div>
+              <span class="day-date">27 Dec 2027</span>
+            </div>
+            <h3>Applying AI in Real-World Scenarios</h3>
+            <ul class="agenda-list">
+              <li>Practical AI-assisted mini project</li>
+              <li>Responsible AI usage</li>
+              <li>AI career opportunities</li>
+              <li>Interactive Q&amp;A</li>
+              <li>Doubt clarification session</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHO CAN ATTEND -->
+    <section class="section light-ambient audience-section">
+      <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+      <div class="section-ornament ornament-left" aria-hidden="true">
+        <svg viewBox="0 0 240 240" fill="none">
+          <circle cx="120" cy="120" r="95" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle cx="120" cy="120" r="56" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="120" cy="25" r="5.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="section-bg-wave" aria-hidden="true">
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none" fill="none">
+          <path d="M0 175 C 300 90, 580 215, 900 125 C 1050 82, 1140 105, 1200 80" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="section-eyebrow">Audience</span>
+          <h2>Who Can Attend?</h2>
+          <p class="section-lead">Built from the ground up so anyone eager to learn practical AI can follow along effortlessly.</p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card reveal">
+            <div class="audience-card-top">
+              <div class="audience-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+              </div>
+              <span class="audience-tag">Academic Edge</span>
+            </div>
+            <h3>College Students</h3>
+            <p>Explore AI tools for projects, assignments, and learning.</p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-card-top">
+              <div class="audience-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+              </div>
+              <span class="audience-tag">Career Ready</span>
+            </div>
+            <h3>Freshers</h3>
+            <p>Understand industry expectations and emerging AI skills.</p>
+          </article>
+
+          <article class="audience-card reveal">
+            <div class="audience-card-top">
+              <div class="audience-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="audience-tag">Open To All</span>
+            </div>
+            <h3>Who can register?</h3>
+            <p>College students, freshers, and working professionals can participate.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section id="benefits" class="section paper-surface">
+      <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+      <div class="section-ornament ornament-right" aria-hidden="true">
+        <svg viewBox="0 0 280 280" fill="none">
+          <polygon points="140,18 248,80 248,200 140,262 32,200 32,80" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-dasharray="8 6"/>
+          <circle cx="140" cy="140" r="70" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="140" cy="18" r="6" fill="currentColor"/>
+          <circle cx="248" cy="200" r="5" fill="currentColor"/>
+          <circle cx="32" cy="80" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="section-bg-circuit ornament-bottom-left" aria-hidden="true">
+        <svg viewBox="0 0 380 180" fill="none">
+          <path d="M0 130 H95 L135 90 H240 L280 50 H365" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M0 160 H135 L175 120 H305" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 6"/>
+          <circle cx="240" cy="90" r="6" fill="currentColor"/>
+          <circle cx="280" cy="50" r="6" fill="currentColor"/>
+          <circle cx="305" cy="120" r="5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="container split-layout benefits-layout">
+        <div class="split-intro">
+          <span class="section-eyebrow">Key Takeaways</span>
+          <h2>What Will You Receive?</h2>
+          <p class="section-lead">Every attendee walks away with hands-on exposure, practical workflows, and an official completion credential.</p>
+          <div class="cert-mockup" aria-hidden="true">
+            <div class="cert-mockup-head">
+              <span class="cert-mini-brand">VELVORA SOLUTIONS</span>
+              <span class="cert-seal">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg>
+              </span>
+            </div>
+            <div class="cert-mockup-body">
+              <div class="cert-body-row">
+                <div>
+                  <span class="cert-type">CERTIFICATE OF PARTICIPATION</span>
+                  <strong>AI POWER UP 2027</strong>
+                </div>
+                <span class="cert-verified-pill">Verified</span>
+              </div>
+              <div class="cert-lines"><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="benefits-list">
+          <li>
+            <span class="benefit-num" aria-hidden="true">01</span>
+            <div>Three days of interactive learning.</div>
+          </li>
+          <li>
+            <span class="benefit-num" aria-hidden="true">02</span>
+            <div>Practical demonstrations of AI tools.</div>
+          </li>
+          <li>
+            <span class="benefit-num" aria-hidden="true">03</span>
+            <div>Real-world application examples.</div>
+          </li>
+          <li>
+            <span class="benefit-num" aria-hidden="true">04</span>
+            <div>Interactive activities and Q&amp;A.</div>
+          </li>
+          <li>
+            <span class="benefit-num" aria-hidden="true">05</span>
+            <div>Participation certificate from Velvora Solutions.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section dark-surface pricing-section">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="section-ornament ornament-right verify-ornament" aria-hidden="true">
+        <svg viewBox="0 0 280 280" fill="none">
+          <circle cx="140" cy="140" r="118" stroke="currentColor" stroke-width="1.8" stroke-dasharray="7 7"/>
+          <circle cx="140" cy="140" r="76" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="258" cy="140" r="6" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="container">
+        <div class="pricing-box">
+          <div class="pricing-left">
+            <span class="section-eyebrow light">Limited Workshop Seats</span>
+            <h2>SPECIAL WORKSHOP REGISTRATION</h2>
+            <div class="price-display">
+              <span class="currency">₹</span><span class="amount">199</span>
+            </div>
+            <p class="price-caption">One-time fee for all three days.</p>
+          </div>
+
+          <div class="pricing-right">
+            <p class="includes-heading">Includes:</p>
+            <ul class="includes-list">
+              <li>Access to all three live sessions.</li>
+              <li>Practical demonstrations.</li>
+              <li>Interactive doubt clarification.</li>
+              <li>Participation certificate.</li>
+            </ul>
+
+            <a class="btn btn-primary btn-lg btn-block" href="https://rzp.io/rzp/8pKfC5IY">
+              <span>Reserve Your Spot – ₹199</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+
+            <p class="verify-link-wrap">
+              <button type="button" class="link-btn" data-open-modal="status">Already Registered? Check Payment Status &rarr;</button>
+            </p>
+            <p class="verify-link-wrap">
+              <a href="/success.html">Have a Razorpay Payment ID? Verify directly &rarr;</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT VELVORA -->
+    <section class="section light-ambient org-section">
+      <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+      <div class="section-ornament ornament-right" aria-hidden="true">
+        <svg viewBox="0 0 280 280" fill="none">
+          <circle cx="140" cy="140" r="110" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="2"/>
+          <ellipse cx="140" cy="140" rx="110" ry="46" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 6"/>
+          <ellipse cx="140" cy="140" rx="46" ry="110" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="250" cy="140" r="6" fill="currentColor"/>
+          <circle cx="140" cy="30" r="6" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="section-bg-circuit ornament-bottom-left" aria-hidden="true">
+        <svg viewBox="0 0 380 180" fill="none">
+          <path d="M0 140 H115 L155 100 H280" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="115" cy="140" r="5.5" fill="currentColor"/>
+          <circle cx="280" cy="100" r="6" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="container split-layout org-layout">
+        <div class="split-intro reveal">
+          <span class="section-eyebrow">Organized By</span>
+          <h2>Empowering People Through Technology.</h2>
+          <div class="capability-tags">
+            <span>ePublishing</span>
+            <span>Digital Accessibility</span>
+            <span>IT Services</span>
+          </div>
+
+          <div class="org-hub-graphic" aria-hidden="true">
+            <div class="hub-core">
+              <span class="hub-core-badge">VS</span>
+              <div>
+                <strong>Velvora Ecosystem</strong>
+                <span>Bridging Academia &amp; Industry</span>
+              </div>
+            </div>
+            <div class="hub-pillars">
+              <div class="hub-pillar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>ePublishing</span>
+              </div>
+              <div class="hub-pillar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+                <span>Accessibility</span>
+              </div>
+              <div class="hub-pillar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                <span>IT Services</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="org-card reveal">
+          <div class="org-card-accent" aria-hidden="true"></div>
+          <p>Velvora Solutions is a technology and digital services company specializing in ePublishing, Digital Accessibility, and IT Services.</p>
+          <p>Through industry-oriented workshops and training initiatives, we aim to bridge the gap between academic learning and practical industry knowledge.</p>
+          <p class="org-link-row">
+            Website: <a href="https://velvorasolutions.com" target="_blank" rel="noopener">velvorasolutions.com &nearr;</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQS -->
+    <section id="faqs" class="section paper-surface">
+      <div class="bg-orb bg-orb-blue" aria-hidden="true"></div>
+      <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+      <div class="section-ornament ornament-left" aria-hidden="true">
+        <svg viewBox="0 0 260 260" fill="none">
+          <circle cx="130" cy="130" r="102" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="2" stroke-dasharray="7 6"/>
+          <path d="M88 102 C88 80, 110 68, 130 68 C154 68, 172 82, 172 102 C172 124, 146 130, 132 142 L132 156" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="132" cy="180" r="5.5" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="section-bg-wave" aria-hidden="true">
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none" fill="none">
+          <path d="M0 165 C 280 80, 560 210, 880 120 C 1030 78, 1125 100, 1200 72" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M0 195 C 320 115, 620 225, 930 148 C 1060 112, 1140 130, 1200 105" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 6"/>
+        </svg>
+      </div>
+      <div class="container faq-layout">
+        <div class="split-intro">
+          <span class="section-eyebrow">Support</span>
+          <h2>Frequently Asked Questions</h2>
+          <p class="section-lead">Everything you need to know about joining AI POWER UP 2027.</p>
+
+          <div class="faq-graphic-card" aria-hidden="true">
+            <div class="faq-graphic-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.7c0 1.6-2.4 2-2.4 3.3"/><circle cx="12" cy="16" r=".6" fill="#ffffff"/></svg>
+            </div>
+            <div>
+              <strong>Live Doubt Clarification</strong>
+              <span>Dedicated Q&amp;A session included on Day 3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>Who can register?</summary>
+            <div class="faq-answer">
+              <p>College students, freshers, and working professionals can participate.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Is this a beginner-friendly workshop?</summary>
+            <div class="faq-answer">
+              <p>Yes. The sessions are designed to introduce AI concepts from the fundamentals.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Do I need programming knowledge?</summary>
+            <div class="faq-answer">
+              <p>No prior programming knowledge is required.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What is the registration fee?</summary>
+            <div class="faq-answer">
+              <p>₹199 for the complete three-day workshop.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Will I receive a certificate?</summary>
+            <div class="faq-answer">
+              <p>Yes, eligible participants will receive a Velvora Solutions participation certificate.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Will recordings be available?</summary>
+            <div class="faq-answer">
+              <p>Recording availability will be communicated before registration.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section dark-surface final-cta">
+      <div class="final-glow" aria-hidden="true"></div>
+      <div class="container final-inner">
+        <span class="eyebrow-pill">Join Live in Tamil</span>
+        <h2>AI POWER UP 2027</h2>
+        <p class="final-tagline">Don't Just Learn About AI. Learn to Use It.</p>
+        <p class="final-meta">25th, 26th &amp; 27th December 2027 &bull; 7:00 PM – 9:00 PM</p>
+        <p class="final-fee">Register for ₹199.</p>
+        <a class="btn btn-primary btn-lg" href="https://rzp.io/rzp/8pKfC5IY">
+          <span>Register Now – ₹199</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark-surface">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/logo.webp" alt="Velvora Solutions" width="800" height="348">
+        <p>Velvora Solutions &bull; AI POWER UP 2027<br><a href="https://velvorasolutions.com" target="_blank" rel="noopener">velvorasolutions.com</a></p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#about">About Workshop</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faqs">FAQs</a>
+        <a href="/success.html">Verify Payment</a>
+      </nav>
+
+      <p class="footer-copy">© 2027 Velvora Solutions</p>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky registration bar -->
+  <div class="mobile-cta-bar" aria-label="Quick registration">
+    <div>
+      <strong>AI POWER UP 2027</strong>
+      <span>25–27 Dec &bull; ₹199</span>
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://rzp.io/rzp/8pKfC5IY">Register – ₹199</a>
+  </div>
+
+  <!-- Registration & Check Payment Status Modal -->
+  <div id="regModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="regModalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-tab="register">Register &amp; Pay (₹199)</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-tab="status">Check Payment Status</button>
+      </div>
+
+      <!-- Tab 1: New Student Registration -->
+      <div id="tabRegister" class="modal-panel">
+        <h2 id="regModalTitle">Register for AI POWER UP 2027</h2>
+        <p class="modal-sub">Enter your details to proceed to secure ₹199 Razorpay checkout. Duplicate payments for an already-paid email are automatically prevented.</p>
+
+        <form id="regForm" class="modal-form">
+          <label>
+            Name or Username
+            <input name="username" type="text" required minlength="2" maxlength="80" placeholder="e.g. Harini P" autocomplete="name">
+          </label>
+          <label>
+            Email Address
+            <input name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Continue to Pay – ₹199</button>
+        </form>
+
+        <div id="regResult" class="modal-result" role="status" hidden></div>
+
+        <p class="modal-alt-link">
+          Prefer direct payment? <a href="https://rzp.io/rzp/8pKfC5IY" target="_blank" rel="noopener">Open Razorpay Payment Link &nearr;</a>
+        </p>
+      </div>
+
+      <!-- Tab 2: Already Registered? Check Payment Status -->
+      <div id="tabStatus" class="modal-panel" hidden>
+        <h2>Already Registered? Check Payment Status</h2>
+        <p class="modal-sub">Enter your registered email address to verify your payment status from our database.</p>
+
+        <form id="statusForm" class="modal-form">
+          <label>
+            Registered Email Address
+            <input name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+          </label>
+          <label id="proofField" hidden>
+            Razorpay Payment ID (from receipt)
+            <input name="paymentId" type="text" pattern="(pay_)?[A-Za-z0-9]+" placeholder="pay_... or UDPTO...">
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Check Payment Status</button>
+        </form>
+
+        <div id="statusResult" class="modal-result" role="status" hidden></div>
+
+        <p class="modal-alt-link">
+          Paid directly via Payment Link? <a href="/success.html">Verify with Payment ID &rarr;</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Temporary post-payment WhatsApp shortcut (populated only after backend verification; cleared on refresh) -->
+  <a id="waFloat" class="wa-float-btn" href="#" target="_blank" rel="noopener" aria-label="Join WhatsApp Workshop Group" hidden>
+    <svg width="26" height="26" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    <span>WhatsApp Group</span>
+  </a>
+
+  <script src="/app.js"></script>
+  <script>
+    (function () {
+      const btn = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('nav');
+      const header = document.querySelector('.site-header');
+
+      if (btn && nav) {
+        const setOpen = (open) => {
+          nav.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', String(open));
+        };
+
+        btn.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+        nav.addEventListener('click', (e) => {
+          if (e.target.closest('a')) setOpen(false);
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && nav.classList.contains('open')) setOpen(false);
+        });
+      }
+
+      if (header) {
+        const syncScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
+        syncScroll();
+        window.addEventListener('scroll', syncScroll, { passive: true });
+      }
+
+      const revealEls = document.querySelectorAll('.reveal, .discover-card, .agenda-card, .benefits-list li, .faq-list details, .highlights-grid li');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('has-reveal');
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+        revealEls.forEach((el, idx) => {
+          el.style.setProperty('--reveal-delay', `${(idx % 6) * 45}ms`);
+          io.observe(el);
+        });
+      }
+
+      const faqSection = document.getElementById('faqs');
+      const faqItems = faqSection ? Array.from(faqSection.querySelectorAll('.faq-list details')) : [];
+      if (faqItems.length) {
+        const resetFaqs = () => {
+          faqItems.forEach((item, index) => {
+            item.open = index === 0;
+          });
+        };
+
+        window.addEventListener('pageshow', resetFaqs);
+        window.addEventListener('pagehide', resetFaqs);
+        window.addEventListener('hashchange', () => {
+          if (location.hash !== '#faqs') resetFaqs();
+        });
+
+        document.addEventListener('click', (e) => {
+          const link = e.target.closest('a[href]');
+          if (!link) return;
+          const href = link.getAttribute('href') || '';
+          if (href !== '#faqs') resetFaqs();
+        });
+
+        if ('IntersectionObserver' in window) {
+          let faqVisible = false;
+          const faqIo = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                faqVisible = true;
+              } else if (faqVisible) {
+                faqVisible = false;
+                resetFaqs();
+              }
+            });
+          }, { threshold: 0 });
+          faqIo.observe(faqSection);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
