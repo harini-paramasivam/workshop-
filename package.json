@@ -1,1 +1,11 @@
-{"name":"velvora-ai-power-up","private":true,"scripts":{"start":"node --env-file-if-exists=.env server.js"},"engines":{"node":">=22.13"}}
+{
+  "name": "velvora-ai-power-up",
+  "private": true,
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "build": "node --check lib/app.js && node --check api/index.js && node --check server.js"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
