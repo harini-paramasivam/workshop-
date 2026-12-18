@@ -16,8 +16,18 @@
   const tabs = modal ? Array.from(modal.querySelectorAll('.modal-tab')) : [];
   if (!modal || !regForm || !statusForm) return;
 
-  const GENERIC_INVALID_MSG =
-    'This Payment ID is invalid or no successful payment was found. Please check your Payment ID and try again.';
+  const INVALID_PAYMENT_MSG =
+    "We couldn't find a verified payment associated with this Payment ID. Please check the ID and try again.";
+  const UNAVAILABLE_PAYMENT_MSG =
+    'Unable to initiate your payment right now. Please try again in a few moments.';
+  const REG_NOT_FOUND_MSG =
+    'No successful workshop registration was found for this Payment ID. Please complete your ₹199 registration to access the workshop.';
+
+  const STATUS_ICONS = {
+    paid: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+    pending: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    failed: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>',
+  };
 
   const WA_SVG =
     '<svg width="20" height="20" fill="currentColor" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
@@ -83,24 +93,24 @@
 
   const renderResultCard = (
     container,
-    { tone, badge, title, detail, username, email, paymentId, amountPaid, paymentStatus, whatsappUrl, actionBtn }
+    { tone, title, detail, username, email, paymentId, amountPaid, whatsappUrl, actionBtn }
   ) => {
     container.innerHTML = '';
     container.hidden = false;
     container.className = `modal-result tone-${tone}`;
 
-    if (badge) {
-      const b = document.createElement('span');
-      b.className = `status-badge status-${tone}`;
-      b.textContent = badge;
-      container.appendChild(b);
-    }
-
     if (title) {
+      const head = document.createElement('div');
+      head.className = 'result-head';
+      const icon = document.createElement('span');
+      icon.className = `result-icon status-${tone}`;
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = STATUS_ICONS[tone] || STATUS_ICONS.failed;
       const h = document.createElement('strong');
       h.className = 'result-title';
       h.textContent = title;
-      container.appendChild(h);
+      head.append(icon, h);
+      container.appendChild(head);
     }
 
     if (detail) {
@@ -110,15 +120,14 @@
       container.appendChild(p);
     }
 
-    if (paymentId || username || email || amountPaid || paymentStatus) {
+    if (paymentId || username || email || amountPaid) {
       const grid = document.createElement('div');
       grid.className = 'result-details-grid';
       const rows = [
         username ? ['Student Name', username] : null,
-        email ? ['Registered Email', email] : null,
-        paymentId ? ['Payment ID', paymentId] : null,
-        amountPaid ? ['Amount', `₹${amountPaid}`] : null,
-        paymentStatus ? ['Payment Status', paymentStatus] : null,
+        email ? ['Email Address', email] : null,
+        paymentId ? ['Razorpay Payment ID', paymentId] : null,
+        amountPaid ? ['Amount Paid', `₹${amountPaid}`] : null,
       ].filter(Boolean);
 
       rows.forEach(([label, value]) => {
@@ -126,7 +135,7 @@
         item.className = 'result-pid';
         const lbl = document.createElement('span');
         lbl.textContent = label;
-        const val = document.createElement(label === 'Payment ID' ? 'code' : 'strong');
+        const val = document.createElement(label === 'Razorpay Payment ID' ? 'code' : 'strong');
         val.textContent = value;
         item.append(lbl, val);
         grid.appendChild(item);
@@ -200,25 +209,22 @@
         if (d.verified && d.whatsappUrl) {
           renderResultCard(regResult, {
             tone: 'paid',
-            badge: 'Already Registered',
-            title: 'Payment Already Verified',
-            detail: d.message || 'You are already registered and verified.',
+            title: 'PAYMENT SUCCESSFUL',
+            detail: 'Your workshop registration is already verified. Join the WhatsApp group below.',
             username: d.username,
             email: d.email,
             paymentId: d.paymentId,
             amountPaid: d.amountPaid || 199,
-            paymentStatus: 'PAID',
             whatsappUrl: d.whatsappUrl,
           });
           showTempHeroSuccess(d);
         } else {
           renderResultCard(regResult, {
             tone: 'pending',
-            badge: 'Already Registered',
-            title: 'Duplicate payment prevented',
-            detail: 'A verified payment already exists for this email. Enter your Razorpay Payment ID in Check Payment Status to verify and access the WhatsApp link.',
+            title: 'ALREADY REGISTERED',
+            detail: 'A verified payment already exists for this email. Enter your Razorpay Payment ID in Check Payment Status to access your WhatsApp link.',
             actionBtn: {
-              label: 'Verify Using Payment ID',
+              label: 'Check Payment Status',
               onClick: () => switchTab('status'),
             },
           });
@@ -227,11 +233,11 @@
       }
 
       if (!r.ok) {
+        const isUnavailable = r.status >= 500 || d.errorCode === 'PAYMENT_UNAVAILABLE';
         renderResultCard(regResult, {
           tone: 'failed',
-          badge: 'Payment Not Verified',
-          title: 'Could not start Razorpay checkout',
-          detail: d.error || 'Please check your details and try again.',
+          title: isUnavailable ? 'PAYMENT UNAVAILABLE' : 'CHECK YOUR DETAILS',
+          detail: isUnavailable ? UNAVAILABLE_PAYMENT_MSG : (d.error || 'Please enter a valid name and email address.'),
         });
         return;
       }
@@ -239,9 +245,8 @@
       if (d.mode !== 'checkout' || !d.orderId || typeof window.Razorpay !== 'function') {
         renderResultCard(regResult, {
           tone: 'failed',
-          badge: 'Payment Not Verified',
-          title: 'Razorpay Checkout unavailable',
-          detail: 'Could not load Razorpay Checkout. Please refresh and try again.',
+          title: 'PAYMENT UNAVAILABLE',
+          detail: UNAVAILABLE_PAYMENT_MSG,
         });
         return;
       }
@@ -258,9 +263,8 @@
         handler: async (resp) => {
           renderResultCard(regResult, {
             tone: 'pending',
-            badge: 'Verifying',
-            title: 'Verifying Razorpay signature…',
-            detail: 'Confirming your ₹199 payment with Razorpay on our backend.',
+            title: 'VERIFYING PAYMENT',
+            detail: 'Confirming your ₹199 payment with Razorpay.',
           });
           try {
             const vr = await fetch('/api/verify-payment', {
@@ -274,27 +278,25 @@
             });
             const vd = await vr.json();
             if (!vr.ok || !vd.verified || !vd.whatsappUrl) {
-              throw Error(vd.error || 'Payment Not Verified.');
+              const unavailable = vr.status >= 500 || vd.errorCode === 'PAYMENT_UNAVAILABLE';
+              throw Object.assign(Error(unavailable ? UNAVAILABLE_PAYMENT_MSG : (vd.error || 'Payment could not be verified.')), { unavailable });
             }
             renderResultCard(regResult, {
               tone: 'paid',
-              badge: 'Payment Successful',
-              title: 'Payment Successful!',
+              title: 'PAYMENT SUCCESSFUL',
               detail: 'Your ₹199 workshop registration is verified. Save your Payment ID and join the WhatsApp group below.',
               username: vd.username || d.username,
               email: vd.email || d.email,
               paymentId: vd.paymentId,
               amountPaid: vd.amountPaid || 199,
-              paymentStatus: 'PAID',
               whatsappUrl: vd.whatsappUrl,
             });
             showTempHeroSuccess(vd);
           } catch (err) {
             renderResultCard(regResult, {
               tone: 'failed',
-              badge: 'Payment Not Verified',
-              title: 'Payment Not Verified',
-              detail: err.message || 'We could not verify your payment. No WhatsApp access has been granted.',
+              title: err?.unavailable ? 'PAYMENT UNAVAILABLE' : 'PAYMENT NOT VERIFIED',
+              detail: err?.unavailable ? UNAVAILABLE_PAYMENT_MSG : (err?.message || 'We could not verify your payment. Please try again.'),
               actionBtn: {
                 label: 'Retry Payment',
                 onClick: () => regForm.requestSubmit(),
@@ -306,9 +308,8 @@
           ondismiss: () => {
             renderResultCard(regResult, {
               tone: 'pending',
-              badge: 'Payment Not Verified',
-              title: 'Payment Not Completed (Pending)',
-              detail: 'Checkout was closed before payment was captured. Complete payment to unlock WhatsApp group access.',
+              title: 'PAYMENT PENDING',
+              detail: 'Checkout was closed before payment was completed. Complete your ₹199 payment to unlock WhatsApp group access.',
               actionBtn: {
                 label: 'Retry Payment',
                 onClick: () => regForm.requestSubmit(),
@@ -318,12 +319,11 @@
         },
       });
 
-      rzp.on('payment.failed', (resp) => {
+      rzp.on('payment.failed', () => {
         renderResultCard(regResult, {
           tone: 'failed',
-          badge: 'Payment Not Verified',
-          title: 'Payment Failed',
-          detail: resp?.error?.description || 'Your payment was unsuccessful. No WhatsApp access has been granted.',
+          title: 'PAYMENT NOT VERIFIED',
+          detail: 'Your payment could not be completed. Please try again.',
           actionBtn: {
             label: 'Retry Payment',
             onClick: () => regForm.requestSubmit(),
@@ -335,9 +335,8 @@
     } catch {
       renderResultCard(regResult, {
         tone: 'failed',
-        badge: 'Payment Not Verified',
-        title: 'Connection failed',
-        detail: 'Could not reach the server. Please try again.',
+        title: 'PAYMENT UNAVAILABLE',
+        detail: UNAVAILABLE_PAYMENT_MSG,
       });
     } finally {
       btn.disabled = false;
@@ -353,9 +352,8 @@
     if (!/^pay_[A-Za-z0-9]{10,30}$/.test(paymentId)) {
       renderResultCard(statusResult, {
         tone: 'failed',
-        badge: 'Payment Not Verified',
-        title: 'Payment Not Verified',
-        detail: GENERIC_INVALID_MSG,
+        title: 'INVALID PAYMENT ID',
+        detail: INVALID_PAYMENT_MSG,
       });
       return;
     }
@@ -372,34 +370,42 @@
       const d = await r.json();
 
       if (!r.ok || !d.verified || d.status !== 'paid' || !d.whatsappUrl) {
+        let title = 'INVALID PAYMENT ID';
+        let detail = INVALID_PAYMENT_MSG;
+        if (d.errorCode === 'REGISTRATION_NOT_FOUND') {
+          title = 'REGISTRATION NOT FOUND';
+          detail = REG_NOT_FOUND_MSG;
+        } else if (d.errorCode === 'PAYMENT_UNAVAILABLE' || r.status >= 500) {
+          title = 'PAYMENT UNAVAILABLE';
+          detail = 'Unable to verify your payment right now. Please try again in a few moments.';
+        } else if (d.errorCode === 'RATE_LIMITED' || r.status === 429) {
+          title = 'TOO MANY ATTEMPTS';
+          detail = d.error || 'Too many verification attempts. Please try again in a few moments.';
+        }
         renderResultCard(statusResult, {
           tone: 'failed',
-          badge: 'Payment Not Verified',
-          title: 'Payment Not Verified',
-          detail: d.error || GENERIC_INVALID_MSG,
+          title,
+          detail,
         });
         return;
       }
 
       renderResultCard(statusResult, {
         tone: 'paid',
-        badge: 'PAID',
-        title: 'Payment Successfully Verified!',
+        title: 'PAYMENT SUCCESSFUL',
         detail: 'Your workshop payment is confirmed. Join the WhatsApp group below.',
         username: d.username,
         email: d.email,
         paymentId: d.paymentId,
         amountPaid: d.amountPaid || 199,
-        paymentStatus: 'PAID',
         whatsappUrl: d.whatsappUrl,
       });
       showTempHeroSuccess(d);
     } catch {
       renderResultCard(statusResult, {
         tone: 'failed',
-        badge: 'Payment Not Verified',
-        title: 'Payment Not Verified',
-        detail: GENERIC_INVALID_MSG,
+        title: 'PAYMENT UNAVAILABLE',
+        detail: 'Unable to verify your payment right now. Please try again in a few moments.',
       });
     } finally {
       statusSubmitBtn.disabled = false;
@@ -435,14 +441,12 @@
           openModal('register');
           renderResultCard(regResult, {
             tone: 'paid',
-            badge: 'Payment Successful',
-            title: 'Payment Successful!',
+            title: 'PAYMENT SUCCESSFUL',
             detail: 'Your registration for AI POWER UP 2027 is confirmed.',
             username: d.username,
             email: d.email,
             paymentId: d.paymentId,
             amountPaid: d.amountPaid || 199,
-            paymentStatus: 'PAID',
             whatsappUrl: d.whatsappUrl,
           });
         }
