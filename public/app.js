@@ -64,6 +64,12 @@
   };
 
   const openModal = (tabName = 'register') => {
+    if (tabName === 'register' && regResult.hidden) {
+      regForm.reset();
+    }
+    if (tabName === 'status' && statusResult.hidden) {
+      statusForm.reset();
+    }
     switchTab(tabName);
     modal.hidden = false;
     document.body.classList.add('modal-open');
@@ -209,8 +215,8 @@
         if (d.verified && d.whatsappUrl) {
           renderResultCard(regResult, {
             tone: 'paid',
-            title: 'PAYMENT SUCCESSFUL',
-            detail: 'Your workshop registration is already verified. Join the WhatsApp group below.',
+            title: 'PAYMENT ALREADY COMPLETED',
+            detail: 'Your ₹199 workshop payment is already verified. No second charge is needed—join the WhatsApp group below.',
             username: d.username,
             email: d.email,
             paymentId: d.paymentId,
