@@ -99,7 +99,20 @@
 
   const renderResultCard = (
     container,
-    { tone, title, detail, username, email, paymentId, amountPaid, whatsappUrl, actionBtn }
+    {
+      tone,
+      title,
+      detail,
+      registrationId,
+      username,
+      email,
+      contact,
+      registrationStatus,
+      paymentId,
+      amountPaid,
+      whatsappUrl,
+      actionBtn,
+    }
   ) => {
     container.innerHTML = '';
     container.hidden = false;
@@ -126,12 +139,15 @@
       container.appendChild(p);
     }
 
-    if (paymentId || username || email || amountPaid) {
+    if (registrationId || paymentId || username || email || contact || registrationStatus || amountPaid) {
       const grid = document.createElement('div');
       grid.className = 'result-details-grid';
       const rows = [
-        username ? ['Student Name', username] : null,
+        registrationId ? ['Registration ID', registrationId] : null,
+        username ? ['Full Name', username] : null,
         email ? ['Email Address', email] : null,
+        contact ? ['Phone Number', contact] : null,
+        registrationStatus ? ['Status', registrationStatus] : null,
         paymentId ? ['Razorpay Payment ID', paymentId] : null,
         amountPaid ? ['Amount Paid', `₹${amountPaid}`] : null,
       ].filter(Boolean);
@@ -141,7 +157,9 @@
         item.className = 'result-pid';
         const lbl = document.createElement('span');
         lbl.textContent = label;
-        const val = document.createElement(label === 'Razorpay Payment ID' ? 'code' : 'strong');
+        const val = document.createElement(
+          label === 'Razorpay Payment ID' || label === 'Registration ID' ? 'code' : 'strong'
+        );
         val.textContent = value;
         item.append(lbl, val);
         grid.appendChild(item);
@@ -195,157 +213,102 @@
     }
   });
 
-  // Registration & Strict Razorpay Order Checkout
+  // Registration Form Submission (Full Name + Email + Indian Phone -> Backend DB + Nodemailer SMTP)
   regForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = regForm.querySelector('button[type="submit"]');
-    const formData = Object.fromEntries(new FormData(regForm));
-    btn.disabled = true;
+    const username = String(regForm.elements.username.value || '').trim().replace(/\s+/g, ' ');
+    const email = String(regForm.elements.email.value || '').trim().toLowerCase();
+    const contact = String(regForm.elements.contact.value || '').trim();
     regResult.hidden = true;
 
+    if (!username || username.length < 2) {
+      renderResultCard(regResult, {
+        tone: 'failed',
+        title: 'CHECK YOUR DETAILS',
+        detail: 'Please enter your full name (minimum 2 characters).',
+      });
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      renderResultCard(regResult, {
+        tone: 'failed',
+        title: 'CHECK YOUR DETAILS',
+        detail: 'Please enter a valid email address.',
+      });
+      return;
+    }
+    if (!/^[6-9]\d{9}$/.test(contact)) {
+      renderResultCard(regResult, {
+        tone: 'failed',
+        title: 'CHECK YOUR DETAILS',
+        detail: 'Please enter a valid 10-digit Indian mobile number starting with 6–9.',
+      });
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Registering…';
+
     try {
-      const r = await fetch('/api/create-order', {
+      const r = await fetch('/api/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ username, email, contact }),
       });
       const d = await r.json();
 
       if (r.status === 409 && d.duplicate) {
-        if (d.verified && d.whatsappUrl) {
-          renderResultCard(regResult, {
-            tone: 'paid',
-            title: 'PAYMENT ALREADY COMPLETED',
-            detail: 'Your ₹199 workshop payment is already verified. No second charge is needed—join the WhatsApp group below.',
-            username: d.username,
-            email: d.email,
-            paymentId: d.paymentId,
-            amountPaid: d.amountPaid || 199,
-            whatsappUrl: d.whatsappUrl,
-          });
-          showTempHeroSuccess(d);
-        } else {
-          renderResultCard(regResult, {
-            tone: 'pending',
-            title: 'ALREADY REGISTERED',
-            detail: 'A verified payment already exists for this email. Enter your Razorpay Payment ID in Check Payment Status to access your WhatsApp link.',
-            actionBtn: {
-              label: 'Check Payment Status',
-              onClick: () => switchTab('status'),
-            },
-          });
-        }
-        return;
-      }
-
-      if (!r.ok) {
-        const isUnavailable = r.status >= 500 || d.errorCode === 'PAYMENT_UNAVAILABLE';
         renderResultCard(regResult, {
-          tone: 'failed',
-          title: isUnavailable ? 'PAYMENT UNAVAILABLE' : 'CHECK YOUR DETAILS',
-          detail: isUnavailable ? UNAVAILABLE_PAYMENT_MSG : (d.error || 'Please enter a valid name and email address.'),
+          tone: 'pending',
+          title: 'ALREADY REGISTERED',
+          detail: d.error || 'This email address is already registered for AI POWER UP 2027.',
+          registrationId: d.registrationId || null,
+          ...(d.status === 'paid'
+            ? {
+                actionBtn: {
+                  label: 'Check Payment Status',
+                  onClick: () => switchTab('status'),
+                },
+              }
+            : {}),
         });
         return;
       }
 
-      if (d.mode !== 'checkout' || !d.orderId || typeof window.Razorpay !== 'function') {
+      if (!r.ok || !d.ok) {
         renderResultCard(regResult, {
           tone: 'failed',
-          title: 'PAYMENT UNAVAILABLE',
-          detail: UNAVAILABLE_PAYMENT_MSG,
+          title: r.status >= 500 ? 'REGISTRATION UNAVAILABLE' : 'CHECK YOUR DETAILS',
+          detail: r.status >= 500
+            ? 'Unable to complete registration right now. Please try again in a few moments.'
+            : (d.error || 'Please check your registration details and try again.'),
         });
         return;
       }
 
-      const rzp = new window.Razorpay({
-        key: d.keyId,
-        amount: d.amount,
-        currency: d.currency,
-        name: 'Velvora Solutions',
-        description: 'AI POWER UP 2027 Workshop',
-        order_id: d.orderId,
-        prefill: { name: d.username, email: d.email },
-        theme: { color: '#1668cc' },
-        handler: async (resp) => {
-          renderResultCard(regResult, {
-            tone: 'pending',
-            title: 'VERIFYING PAYMENT',
-            detail: 'Confirming your ₹199 payment with Razorpay.',
-          });
-          try {
-            const vr = await fetch('/api/verify-payment', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                razorpay_order_id: resp.razorpay_order_id,
-                razorpay_payment_id: resp.razorpay_payment_id,
-                razorpay_signature: resp.razorpay_signature,
-              }),
-            });
-            const vd = await vr.json();
-            if (!vr.ok || !vd.verified || !vd.whatsappUrl) {
-              const unavailable = vr.status >= 500 || vd.errorCode === 'PAYMENT_UNAVAILABLE';
-              throw Object.assign(Error(unavailable ? UNAVAILABLE_PAYMENT_MSG : (vd.error || 'Payment could not be verified.')), { unavailable });
-            }
-            renderResultCard(regResult, {
-              tone: 'paid',
-              title: 'PAYMENT SUCCESSFUL',
-              detail: 'Your ₹199 workshop registration is verified. Save your Payment ID and join the WhatsApp group below.',
-              username: vd.username || d.username,
-              email: vd.email || d.email,
-              paymentId: vd.paymentId,
-              amountPaid: vd.amountPaid || 199,
-              whatsappUrl: vd.whatsappUrl,
-            });
-            showTempHeroSuccess(vd);
-          } catch (err) {
-            renderResultCard(regResult, {
-              tone: 'failed',
-              title: err?.unavailable ? 'PAYMENT UNAVAILABLE' : 'PAYMENT NOT VERIFIED',
-              detail: err?.unavailable ? UNAVAILABLE_PAYMENT_MSG : (err?.message || 'We could not verify your payment. Please try again.'),
-              actionBtn: {
-                label: 'Retry Payment',
-                onClick: () => regForm.requestSubmit(),
-              },
-            });
-          }
-        },
-        modal: {
-          ondismiss: () => {
-            renderResultCard(regResult, {
-              tone: 'pending',
-              title: 'PAYMENT PENDING',
-              detail: 'Checkout was closed before payment was completed. Complete your ₹199 payment to unlock WhatsApp group access.',
-              actionBtn: {
-                label: 'Retry Payment',
-                onClick: () => regForm.requestSubmit(),
-              },
-            });
-          },
-        },
+      renderResultCard(regResult, {
+        tone: 'paid',
+        title: 'REGISTRATION SUCCESSFUL',
+        detail: d.emailStatus?.studentSent
+          ? 'Your registration for AI POWER UP 2027 is saved and a confirmation email has been sent.'
+          : 'Your registration for AI POWER UP 2027 has been saved. Please keep your Registration ID for reference.',
+        registrationId: d.registrationId,
+        username: d.username,
+        email: d.email,
+        contact: d.contact,
+        registrationStatus: d.registrationStatus || 'Pending Payment',
       });
-
-      rzp.on('payment.failed', () => {
-        renderResultCard(regResult, {
-          tone: 'failed',
-          title: 'PAYMENT NOT VERIFIED',
-          detail: 'Your payment could not be completed. Please try again.',
-          actionBtn: {
-            label: 'Retry Payment',
-            onClick: () => regForm.requestSubmit(),
-          },
-        });
-      });
-
-      rzp.open();
+      regForm.reset();
     } catch {
       renderResultCard(regResult, {
         tone: 'failed',
-        title: 'PAYMENT UNAVAILABLE',
-        detail: UNAVAILABLE_PAYMENT_MSG,
+        title: 'CONNECTION FAILED',
+        detail: 'Could not reach the server. Please try again in a few moments.',
       });
     } finally {
       btn.disabled = false;
+      btn.textContent = 'Register Now';
     }
   });
 

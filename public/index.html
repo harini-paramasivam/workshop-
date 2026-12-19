@@ -784,32 +784,32 @@
       <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
 
       <div class="modal-tabs" role="tablist">
-        <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-tab="register">Register &amp; Pay (₹199)</button>
+        <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-tab="register">Register Now</button>
         <button type="button" class="modal-tab" role="tab" aria-selected="false" data-tab="status">Check Payment Status</button>
       </div>
 
       <!-- Tab 1: New Student Registration -->
       <div id="tabRegister" class="modal-panel">
         <h2 id="regModalTitle">Register for AI POWER UP 2027</h2>
-        <p class="modal-sub">Enter your details to proceed to secure ₹199 Razorpay checkout. Duplicate payments for an already-paid email are automatically prevented.</p>
+        <p class="modal-sub">Enter your details below to register for AI POWER UP 2027. Duplicate registrations for the same email are automatically prevented.</p>
 
-        <form id="regForm" class="modal-form">
+        <form id="regForm" class="modal-form" novalidate>
           <label>
-            Name or Username
-            <input name="username" type="text" required minlength="2" maxlength="80" placeholder="e.g. John" autocomplete="name">
+            Full Name
+            <input name="username" type="text" required minlength="2" maxlength="80" placeholder="Enter your full name" autocomplete="name">
           </label>
           <label>
             Email Address
-            <input name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+            <input name="email" type="email" required placeholder="Enter your email address" autocomplete="email">
           </label>
-          <button type="submit" class="btn btn-primary btn-block">Continue to Pay – ₹199</button>
+          <label>
+            Phone Number
+            <input name="contact" type="tel" required inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter your 10-digit mobile number" autocomplete="tel">
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Register Now</button>
         </form>
 
         <div id="regResult" class="modal-result" role="status" hidden></div>
-
-        <p class="modal-alt-link">
-          Prefer direct payment? <a href="https://rzp.io/rzp/8pKfC5IY" target="_blank" rel="noopener">Open Razorpay Payment Link &nearr;</a>
-        </p>
       </div>
 
       <!-- Tab 2: Already Registered? Check Payment Status -->

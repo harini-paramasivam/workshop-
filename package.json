@@ -5,5 +5,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "check": "node --check lib/app.js && node --check server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.8"
   }
 }

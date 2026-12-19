@@ -2251,9 +2251,10 @@ body.modal-open {
 
 .result-pid {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px 10px;
   padding: 10px 12px;
   border-radius: 8px;
   background: #ffffff;
@@ -2265,12 +2266,15 @@ body.modal-open {
 .result-pid span {
   font-weight: 700;
   color: var(--ink-muted);
+  flex-shrink: 0;
 }
 
+.result-pid strong,
 .result-pid code {
   font-weight: 800;
   color: var(--ink);
-  word-break: break-all;
+  word-break: break-word;
+  text-align: right;
 }
 
 .modal-result .btn.wa {
